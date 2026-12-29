@@ -1,0 +1,11 @@
+{
+  "$schema": "https://moqtap.com/schema/scenario/v1.json",
+  "version": 1,
+  "network": { "preset": "lossy-edge" },
+  "timeline": [
+    {
+      "at": { "secs": 30, "nanos": 0 },
+      "network": { "preset": "datacentre-clean" }
+    }
+  ]
+}

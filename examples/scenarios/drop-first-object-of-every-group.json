@@ -1,0 +1,11 @@
+{
+  "$schema": "https://moqtap.com/schema/scenario/v1.json",
+  "version": 1,
+  "rules": [
+    {
+      "name": "drop object 0 of every group, which is the keyframe a player restarts from",
+      "matcher": { "object_id": [{ "start": 0, "end": 0 }] },
+      "action": "drop"
+    }
+  ]
+}

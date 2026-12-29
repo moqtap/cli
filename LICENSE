@@ -1,0 +1,25 @@
+Copyright (c) 2026 moqtap. All rights reserved.
+
+This software, including its source code, build scripts, and accompanying
+documentation, is proprietary and confidential.
+
+No licence is granted to use, copy, modify, merge, publish, distribute,
+sublicense, sell, or create derivative works from this software or its
+source code, in whole or in part, except under a separate written agreement
+with the copyright holder.
+
+Distribution of compiled binaries through the project's published channels
+grants the recipient a personal, non-exclusive, non-transferable licence to
+run those binaries. It grants no rights to the source code, and no right to
+redistribute, reverse-engineer, or repackage the binaries.
+
+The open-source libraries this software is built on remain under their own
+licences, which are unaffected by this notice.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

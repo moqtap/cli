@@ -1,0 +1,12 @@
+{
+  "$schema": "https://moqtap.com/schema/scenario/v1.json",
+  "version": 1,
+  "transport": {
+    "upstream": {
+      "initial_rtt": { "secs": 0, "nanos": 250000000 },
+      "receive_window": 1048576,
+      "stream_receive_window": 262144,
+      "max_concurrent_uni_streams": 16
+    }
+  }
+}

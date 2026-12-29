@@ -1,0 +1,67 @@
+{
+  "$schema": "https://moqtap.com/schema/scenario/v1.json",
+  "version": 1,
+  "network": {
+    "profile": {
+      "downlink": {
+        "delay": { "normal": { "mean-ns": 40000000, "sigma-ns": 8000000, "rho": 0 } },
+        "loss": { "bernoulli": { "p-ppb": 5000000 } },
+        "timeline": [
+          {
+            "at-ns": 20000000000,
+            "profile": {
+              "delay": { "normal": { "mean-ns": 40000000, "sigma-ns": 8000000, "rho": 0 } },
+              "loss": { "bernoulli": { "p-ppb": 40000000 } }
+            }
+          }
+        ]
+      },
+      "uplink": {
+        "rate": { "bps": 2000000, "burst-bytes": 65536, "queue-bytes": 262144 }
+      }
+    }
+  },
+  "transport": {
+    "client": {
+      "congestion": "bbr",
+      "initial_rtt": { "secs": 0, "nanos": 40000000 }
+    },
+    "upstream": {
+      "max_concurrent_uni_streams": 64
+    }
+  },
+  "shaping": {
+    "buckets": [
+      { "name": "media", "rate_bps": 375000, "burst_bytes": 65536 }
+    ],
+    "classes": [
+      { "name": "everything", "bucket": "media", "matcher": {} }
+    ],
+    "queue": {
+      "depth_bytes": 1048576,
+      "depth_objects": 256,
+      "max_hold": { "secs": 2, "nanos": 0 },
+      "overflow": "drop-tail",
+      "on_expiry": "deliver"
+    },
+    "discipline": "fifo"
+  },
+  "rules": [
+    {
+      "name": "hold the first group 250 ms, so the player opens on a stall",
+      "matcher": { "group_id": [{ "start": 0, "end": 0 }] },
+      "action": { "delay": { "by": { "secs": 0, "nanos": 250000000 }, "then": "pass" } }
+    },
+    {
+      "name": "every group after it loses object 0, because the rule above already claimed group 0",
+      "matcher": { "object_id": [{ "start": 0, "end": 0 }] },
+      "action": "drop"
+    }
+  ],
+  "timeline": [
+    {
+      "at": { "secs": 30, "nanos": 0 },
+      "network": { "preset": "datacentre-clean" }
+    }
+  ]
+}

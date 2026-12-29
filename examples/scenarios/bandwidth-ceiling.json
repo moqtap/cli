@@ -1,0 +1,20 @@
+{
+  "$schema": "https://moqtap.com/schema/scenario/v1.json",
+  "version": 1,
+  "shaping": {
+    "buckets": [
+      { "name": "media", "rate_bps": 375000, "burst_bytes": 65536 }
+    ],
+    "classes": [
+      { "name": "everything", "bucket": "media", "matcher": {} }
+    ],
+    "queue": {
+      "depth_bytes": 1048576,
+      "depth_objects": 256,
+      "max_hold": { "secs": 2, "nanos": 0 },
+      "overflow": "drop-tail",
+      "on_expiry": "deliver"
+    },
+    "discipline": "fifo"
+  }
+}
