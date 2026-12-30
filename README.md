@@ -54,4 +54,6 @@ All of the above is free and needs no account. Running
 
 ## Licence
 
-Proprietary. See [LICENSE](LICENSE).
+The CLI is proprietary: see [LICENSE](LICENSE). The example scenarios are under
+[MIT-0](examples/scenarios/LICENSE), so you can copy and change them without
+keeping a notice.

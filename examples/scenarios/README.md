@@ -25,3 +25,5 @@ written as `375000`.
 
 The [scenario file reference](https://moqtap.com/reference/scenario-files/)
 explains every field.
+
+These files are under [MIT-0](LICENSE): copy and change them freely.
