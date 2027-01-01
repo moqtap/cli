@@ -16,6 +16,7 @@ permissions:
 jobs:
   npm:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     env:
       GH_TOKEN: ${{ github.token }}
       TAG: ${{ github.event.release.tag_name || inputs.tag }}
@@ -32,18 +33,34 @@ jobs:
           test "$(ls moqtap-*.tgz | wc -l)" -eq 7
 
       # `moqtap` goes last: it depends on the platform packages. A second run
-      # skips what the first one published.
+      # skips what the first one published. An upload takes seconds, but npm
+      # sometimes hangs, so each one has a time limit and is tried again.
       - name: Publish
+        shell: bash
         run: |
           for file in moqtap-cli-*.tgz moqtap-[0-9]*.tgz; do
             spec="$(tar xzOf "$file" package/package.json | jq -r '.name + "@" + .version')"
-            if npm view "$spec" version > /dev/null 2>&1; then
+            if timeout -k 10 60 npm view "$spec" version > /dev/null 2>&1; then
               echo "$spec is already published"
               continue
             fi
-            if ! npm publish "./$file" --access public 2> publish.err; then
-              cat publish.err
+            for attempt in 1 2 3; do
+              echo "Publishing $spec, attempt $attempt"
+              if timeout -k 10 180 npm publish "./$file" --access public 2>&1 | tee publish.log; then
+                break
+              fi
+              # Uploaded, and npm hung afterwards.
+              if grep -qxF "+ $spec" publish.log; then
+                break
+              fi
               # npm can take hours to list a version that is already published.
-              grep -qi "previously published" publish.err || exit 1
-            fi
+              if grep -qi "over the previously published" publish.log; then
+                break
+              fi
+              if [ "$attempt" = 3 ]; then
+                echo "::error::$spec was not published"
+                exit 1
+              fi
+              sleep 10
+            done
           done
